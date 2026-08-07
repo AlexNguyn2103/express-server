@@ -1,16 +1,18 @@
 //Chuẩn bị server
-const express = require("express"); //lay hop cong cu express vao ct
+const express = require("express");
 //Tạo ứng dụng web
-const app = express(); //tao ung dung web,luu vao bien app(ex->ex()->app)
-//Khai báo cổng
-const port = 3000; //khai bao bien port(khai bao cong)
+const app = express(); 
 //import router
-
 const router=require("./router")
-// cho phep doc json
+
+// Cho phép đọc json
 app.use(express.json());
-//dung router
+
+//Áp dụng router
 app.use(router);
+
+//Khai báo cổng
+const port =3000;
 
 //Mở server và đợi
 app.listen(port, () => {

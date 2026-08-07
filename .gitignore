@@ -7,7 +7,7 @@ node_modules/
 # File log
 *.log
 
-# File hệ điều hành Windows
+#File hệ điều hành Windows
 Thumbs.db
 
 # File hệ điều hành macOS

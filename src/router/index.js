@@ -1,27 +1,60 @@
-//import express
-const express=require("express");
-//tao router
-const router=express.Router();
-//import du lieu
-const products =require("../storage");
+//Import express
+const express = require("express");
 
-//Trang chinh
+//Tạo router
+const router = express.Router();
+//import service
+const productservice = require("../service/product.service");
+
+//Import dữ liệu
+const products = require("../storage");
+
+//Trang chủ
+//Get/
 router.get("/", (req, res) => {
   res.send("Hello World!");
 });
 
-//lay ds sp
+//Lấy danh sách sản phẩm
+//Get/products
 router.get("/products", (req, res) => {
+  const products = productservice.findMany();
+  
   res.json(products);
 });
 
-//lay sp theo id
+//Lấy sản phẩm theo Id
+//Get/products/:id
 router.get("/products/:id", (req, res) => {
   const id = Number(req.params.id);
-  const product = products.find((item) => item.id === id);
+  const product = productservice.findById(id);
+
   res.json(product);
 });
 
-module.exports=router;
+// module.exports = router;
 
+//Thêm sản phẩm
+router.post("/products", (req, res) => {
+  const product = productservice.create(req.body);
 
+  res.json(product);
+});
+
+// Cập nhật sản phẩm
+router.put("/products/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const product = productservice.update(id, req.body);
+
+  res.json(product);
+});
+
+// Xóa sản phẩm
+router.delete("/products/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const result = productservice.remove(id);
+
+  res.json(products);
+});
+
+module.exports = router;
