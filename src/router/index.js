@@ -19,7 +19,7 @@ router.get("/", (req, res) => {
 //Get/products
 router.get("/products", (req, res) => {
   const products = productservice.findMany();
-  
+
   res.json(products);
 });
 
