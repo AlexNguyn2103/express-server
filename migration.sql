@@ -1,9 +1,8 @@
-CREATE DATABASE IF NOT EXISTS duyanh_db;
+create database if not exists duyanh_db;
+use duyanh_db;
 
-USE duyanh_db;
-
-CREATE TABLE product (
-    id INT,
-    name CHAR(255),
-    price DECIMAL(10,2)
+create table product (
+    id int,
+    name char(255),
+    price decimal(10,2)
 );
